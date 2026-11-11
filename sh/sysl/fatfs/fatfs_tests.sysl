@@ -28,7 +28,7 @@ private get(vol: *Volume, path: string) -> Buf[u8]
     var f = file()
     vol.open(&f, path, READ).unwrap()
     var out = buf_filled(usize(f.size()), u8(0))
-    assert_eq(f.read(out.view()).unwrap(), out.len())
+    assert_eq(f.read(out.view_mut()).unwrap(), out.len())
     var extra: [1]u8 = [0]
     assert_eq(f.read(extra[..]).unwrap(), 0)
     f.close().unwrap()

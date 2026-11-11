@@ -16,7 +16,7 @@ struct RamDevice
     // Replace the device's contents with `image`, which must be its size.
     load(*self, image: []const u8) -> Result[unit, DeviceError]
         if image.len != self.bytes.len() then return Err(DeviceError.Io)
-        copy(self.bytes.view(), image)
+        copy(self.bytes.view_mut(), image)
         Ok(())
 
 // A zeroed device of `sectors` sectors of `sector_size` bytes.
@@ -37,7 +37,7 @@ impl BlockDevice for RamDevice
     write(*self, sector: u32, data: []const u8) -> Result[unit, DeviceError]
         val at = usize(sector) * usize(self.sector_bytes)
         if at + data.len > self.bytes.len() then return Err(DeviceError.Io)
-        copy(self.bytes.view()[at..<at + data.len], data)
+        copy(self.bytes.view_mut()[at..<at + data.len], data)
         Ok(())
 
     sync(*self) -> Result[unit, DeviceError] = Ok(())
