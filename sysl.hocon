@@ -21,5 +21,5 @@ package {
 }
 
 dependencies {
-  cstd { git = "github.com/sysl-lang/cstd", version = "0.1.8", if = "!libc" }
+  cstd { git = "github.com/sysl-lang/cstd", version = "0.1.10", if = "!libc" }
 }
