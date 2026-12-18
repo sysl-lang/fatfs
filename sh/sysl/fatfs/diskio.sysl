@@ -136,7 +136,7 @@ private disk_read(pdrv: u8, buff: *u8, sector: u32, count: u32) -> int
         Some(n) -> result(dev.read(sector, buff[0..<n]))
 
 @export("disk_write")
-private disk_write(pdrv: u8, buff: *u8, sector: u32, count: u32) -> int
+private disk_write(pdrv: u8, buff: *const u8, sector: u32, count: u32) -> int
     val dev = device_on(pdrv) match
         None -> return c.RES_NOTRDY
         Some(d) -> d

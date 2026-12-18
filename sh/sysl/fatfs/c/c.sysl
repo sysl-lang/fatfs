@@ -208,28 +208,28 @@ c const
 @assert(offsetof(MkfsParm, au_size) == MKFS_PARM_AU_SIZE, "MkfsParm.au_size is not where 'MKFS_PARM' has it")
 
 // Volumes.
-extern "f_mount" f_mount(fs: *Fatfs, path: *u8, opt: u8) -> int
-extern "f_mkfs" f_mkfs(path: *u8, opt: *MkfsParm, work: *u8, len: u32) -> int
-extern "f_getfree" f_getfree(path: *u8, nclst: *u32, fatfs: **Fatfs) -> int
-extern "f_getlabel" f_getlabel(path: *u8, label: *u8, vsn: *u32) -> int
-extern "f_setlabel" f_setlabel(label: *u8) -> int
+extern "f_mount" f_mount(fs: *Fatfs, path: *const u8, opt: u8) -> int
+extern "f_mkfs" f_mkfs(path: *const u8, opt: *const MkfsParm, work: *u8, len: u32) -> int
+extern "f_getfree" f_getfree(path: *const u8, nclst: *u32, fatfs: **Fatfs) -> int
+extern "f_getlabel" f_getlabel(path: *const u8, label: *u8, vsn: *u32) -> int
+extern "f_setlabel" f_setlabel(label: *const u8) -> int
 
 // Entries by path.
-extern "f_stat" f_stat(path: *u8, fno: *FilInfo) -> int
-extern "f_unlink" f_unlink(path: *u8) -> int
-extern "f_rename" f_rename(path_old: *u8, path_new: *u8) -> int
-extern "f_mkdir" f_mkdir(path: *u8) -> int
+extern "f_stat" f_stat(path: *const u8, fno: *FilInfo) -> int
+extern "f_unlink" f_unlink(path: *const u8) -> int
+extern "f_rename" f_rename(path_old: *const u8, path_new: *const u8) -> int
+extern "f_mkdir" f_mkdir(path: *const u8) -> int
 
 // Files.
-extern "f_open" f_open(fp: *Fil, path: *u8, mode: u8) -> int
+extern "f_open" f_open(fp: *Fil, path: *const u8, mode: u8) -> int
 extern "f_close" f_close(fp: *Fil) -> int
 extern "f_read" f_read(fp: *Fil, buff: *u8, btr: u32, br: *u32) -> int
-extern "f_write" f_write(fp: *Fil, buff: *u8, btw: u32, bw: *u32) -> int
+extern "f_write" f_write(fp: *Fil, buff: *const u8, btw: u32, bw: *u32) -> int
 extern "f_lseek" f_lseek(fp: *Fil, ofs: u32) -> int
 extern "f_truncate" f_truncate(fp: *Fil) -> int
 extern "f_sync" f_sync(fp: *Fil) -> int
 
 // Directories. `f_readdir` with a null `fno` rewinds.
-extern "f_opendir" f_opendir(dp: *Dir, path: *u8) -> int
+extern "f_opendir" f_opendir(dp: *Dir, path: *const u8) -> int
 extern "f_closedir" f_closedir(dp: *Dir) -> int
 extern "f_readdir" f_readdir(dp: *Dir, fno: *FilInfo) -> int
