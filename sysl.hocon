@@ -15,11 +15,11 @@
 
 package {
   name    = "fatfs"
-  version = "0.1.4"
+  version = "0.1.5"
 
-  sysl = "0.21.0"
+  sysl = "0.22.0"
 }
 
 dependencies {
-  cstd { git = "github.com/sysl-lang/cstd", version = "0.1.14", if = "!libc" }
+  cstd { git = "github.com/sysl-lang/cstd", version = "0.1.15", if = "!libc" }
 }
